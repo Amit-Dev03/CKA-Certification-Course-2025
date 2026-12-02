@@ -1,15 +1,5 @@
 # Day 14: Kubernetes Namespaces Explained | Isolation & Resource Management | CKA Course 2025
 
-## Video reference for Day 14 is the following:
-
-[![Watch the video](https://img.youtube.com/vi/uDlhbtGy1AU/maxresdefault.jpg)](https://www.youtube.com/watch?v=uDlhbtGy1AU&ab_channel=CloudWithVarJosh)
-
----
-## ⭐ Support the Project  
-If this **repository** helps you, give it a ⭐ to show your support and help others discover it! 
-
----
-
 ## Table of Contents
 - [What Are Namespaces in Kubernetes?](#what-are-namespaces-in-kubernetes)
 - [Analogy to Understand Namespaces](#analogy-to-understand-namespaces)
