@@ -1,16 +1,5 @@
 # Day 15: Manual Scheduling & Static Pods | MUST KNOW Concepts | CKA Course 2025
 
-## Video reference for Day 15 is the following:
-
-[![Watch the video](https://img.youtube.com/vi/moZNbHD5Lxg/maxresdefault.jpg)](https://www.youtube.com/watch?v=moZNbHD5Lxg&ab_channel=CloudWithVarJosh)
-
----
-## ⭐ Support the Project  
-If this **repository** helps you, give it a ⭐ to show your support and help others discover it! 
-
----
-
-
 ## Table of Contents
 - [Prerequisite: Revisiting Kubernetes Deployment Workflow](#prerequisite-revisiting-kubernetes-deployment-workflow)
 - [Understanding the Kubernetes Scheduler](#understanding-the-kubernetes-scheduler)
