@@ -116,7 +116,7 @@ HR (Pod) → Extension 11 (ClusterIP) → Finance (Pod)
 ### **Key Characteristics of ClusterIP Service**  
 - **Internal-Only Access** – The service is accessible **only within the Kubernetes cluster** and cannot be reached from outside.  
 - **Automatic DNS Resolution** – Kubernetes assigns a **stable DNS name** (e.g., `backend-svc`) that other pods can use instead of an IP address.  
-- **Load Balancing Across Pods** – kube-proxy **distributes traffic** among the healthy backend pods associated with the service.  
+- **Load Balancing Across Pods** – `kube-proxy` **distributes traffic** among the healthy backend pods associated with the service.  
 - **Simplifies Pod Communication** – Enables seamless **service-to-service** communication without requiring pod IPs, which are dynamic and can change.  
 
 ## **Example: Demonstrating ClusterIP with Frontend (NGINX) and Backend (http-echo)**  
