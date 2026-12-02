@@ -1,15 +1,5 @@
 # Day 12: Kubernetes Services IN-DEPTH | ClusterIP, NodePort, LoadBalancer, ExternalName | CKA Course 2025
 
-## Video reference for Day 11 is the following:
-
-[![Watch the video](https://img.youtube.com/vi/92NB8oQBtnc/maxresdefault.jpg)](https://www.youtube.com/watch?v=92NB8oQBtnc&ab_channel=CloudWithVarJosh)
-
----
-## ⭐ Support the Project  
-If this **repository** helps you, give it a ⭐ to show your support and help others discover it! 
-
----
-
 # Table of Contents
 
 1. [Why Do We Need Services (svc) in Kubernetes?](#why-do-we-need-services-svc-in-kubernetes)
