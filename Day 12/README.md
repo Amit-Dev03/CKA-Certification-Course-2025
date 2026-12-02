@@ -86,7 +86,7 @@ User ---> frontend-svc ---> Frontend Pod ---> backend-svc ---> Backend Pod
 # Understanding ClusterIP Service in Kubernetes
 
 ## What is a ClusterIP Service?
-A **ClusterIP** service is the default type of Kubernetes service that exposes applications **internally** within the cluster. It allows communication between different pods using an automatically assigned **internal IP address**, making it ideal for inter-service communication.
+A **ClusterIP** service is the `default type` of Kubernetes service that exposes applications **internally** within the cluster. It allows communication between different pods using an automatically assigned **internal IP address**, making it ideal for inter-service communication.
 
 ### **Analogy:**  
 ![Alt text](/images/12b.png)
