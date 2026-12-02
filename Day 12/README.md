@@ -27,17 +27,17 @@ In Kubernetes, applications run inside **pods**, and these pods are **ephemeral*
 - If another pod wants to communicate with it, **hardcoding the IP won’t work** since it keeps changing.  
 
 ### Challenge 2: Pods Need to Expose Their Services
-- Some pods need to be **accessible from other pods within the cluster** (internal communication).  
-- Some pods need to be **accessible from outside the cluster** (external communication).  
+- Some pods need to be **accessible from other pods within the cluster** (`internal communication : for eg. frontend-pod needs to talk to backend-pod`).  
+- Some pods need to be **accessible from outside the cluster** (`external communication: user accessing the application; as application runs inside the pod`).  
 - Kubernetes doesn’t automatically handle this, so we need a way to ensure reliable **pod-to-pod and external access**.  
 
 ## The Solution: Kubernetes Services 
 ![Alt text](/images/12a.png)
 A **Kubernetes Service** acts as a **stable communication endpoint** for pods. It provides:  
 
-- **A fixed IP and DNS name** so that pods can always be found, even if their individual IPs change.  
-- **Load balancing** across multiple pod replicas to distribute traffic evenly.  
-- **Internal and external communication**—services allow pods to communicate **within the cluster** and expose applications **to the outside world** when needed.  
+- **A fixed IP and DNS name** so that pods can always be found, even if their individual IPs change. ( `which helps in **internal communication** i.e. **pod-to-pod** communication`)
+- **Load balancing** across multiple pod replicas to distribute traffic evenly.  [Note: **Service** get the status of healthy pod from `kubelet` using `Readiness Probe`)
+- **Internal and external communication**—services allow pods to communicate with each other **within the cluster** [using stable dns name in the form: <svc>.<ns>.cluster.local] and expose applications **to the outside world** (whenever needed).  
 
 
 ## Example: How Services Enable Communication in Kubernetes
@@ -47,13 +47,13 @@ Let’s say we have a **frontend application** that needs to communicate with a 
 ### Step-1: User Requests the Frontend Application  
 - A user visits `https://example.com`.  
 - The request is received by **frontend-svc** (Frontend Service).  
-- **frontend-svc** forwards the request to one of the running pods in **frontend-deploy**.  
+- **frontend-svc** forwards the request to one of the running pods in **frontend-deploy**.  [**Ability used**: `Load Balancing`]
 
 ### Step-2: Frontend Communicates with Backend
 - The frontend needs data from the backend.  
 - The frontend pods do **not know the backend pod IPs** because they are dynamic.  
-- Instead, the frontend calls `http://backend-svc` (Backend Service).  
-- **backend-svc** forwards the request to one of the backend pods running inside **backend-deploy**.  
+- Instead, the frontend calls `http://backend-svc` (Backend Service).  [**Ability used**: `stable-ip in the form -> <svc>.<ns>.cluster.local`]
+- **backend-svc** forwards the request to one of the backend pods running inside **backend-deploy**.  [**Ability used**: `Load Balancing`]
 
 
 ## Visualizing Service-Based Communication
