@@ -209,21 +209,6 @@ spec:
 
 In this guide, we will set up a **Kubernetes cluster using KIND (Kubernetes IN Docker)** and configure it to allow external access to a **NodePort service**.  
 
-
-## **Step 1: Check Existing KIND Clusters**
-Before creating a new KIND cluster, check if any existing clusters are running:  
-```sh
-kind get clusters
-```
-This command lists all existing KIND clusters.  
-
-## **Step 2: Delete the Existing Cluster (If Any)**
-To ensure a clean setup, delete the existing KIND cluster before proceeding:  
-```sh
-kind delete cluster --name my-first-cluster
-```
-This removes the old cluster (`my-first-cluster`) and frees up resources.  
-
 ## **Step 3: Create a New KIND Cluster**
 ### **3.1 Use the Below Configuration File (`kind-cluster.yaml`)**
 
