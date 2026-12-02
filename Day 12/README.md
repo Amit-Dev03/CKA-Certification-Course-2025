@@ -75,7 +75,7 @@ User ---> frontend-svc ---> Frontend Pod ---> backend-svc ---> Backend Pod
 ## **Key Takeways:**  
 - Kubernetes **does not provide automatic communication between pods**—we need **Services** to enable **stable, reliable networking**.  
 - **Services solve two main problems**:  
-  - Pods have **dynamic IPs**, so services provide a **fixed IP and DNS name**.  
+  - Pods have **dynamic IPs**, so services provide a **fixed & stable IP and DNS name**.  
   - Services allow **internal communication** between pods and **external access** when needed.  
 - **Example:**  
   - A **frontend-service** allows users to access the frontend.  
@@ -86,7 +86,7 @@ User ---> frontend-svc ---> Frontend Pod ---> backend-svc ---> Backend Pod
 # Understanding ClusterIP Service in Kubernetes
 
 ## What is a ClusterIP Service?
-A **ClusterIP** service is the `default type` of Kubernetes service that exposes applications **internally** within the cluster. It allows communication between different pods using an automatically assigned **internal IP address**, making it ideal for inter-service communication.
+A **ClusterIP** service is the `default type` of Kubernetes service that exposes applications **internally** within the cluster. It allows `internal communication` between different pods using an automatically assigned **internal IP address**, `making it ideal for inter-service communication`.
 
 ### **Analogy:**  
 ![Alt text](/images/12b.png)
