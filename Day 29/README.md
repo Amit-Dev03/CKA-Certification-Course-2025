@@ -1,15 +1,5 @@
 # Day 29: MASTER DaemonSet, Job & CronJob in Kubernetes  with Detailed Demos | CKA Course 2025
 
-## Video reference for Day 29 is the following:
-
-[![Watch the video](https://img.youtube.com/vi/gKbIkyE0TTI/maxresdefault.jpg)](https://www.youtube.com/watch?v=gKbIkyE0TTI&ab_channel=CloudWithVarJosh)
-
----
-## ⭐ Support the Project  
-If this **repository** helps you, give it a ⭐ to show your support and help others discover it! 
-
----
-
 ## Table of Contents
 
 - [Understanding DaemonSets in Kubernetes](#understanding-daemonsets-in-kubernetes)
