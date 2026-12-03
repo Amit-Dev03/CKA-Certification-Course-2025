@@ -1,16 +1,5 @@
 # Day 26: Kubernetes Volumes | Ephemeral Storage | emptyDir & downwardAPI DEMO | CKA Course 2025
 
-## Video reference for Day 26 is the following:
-
-[![Watch the video](https://img.youtube.com/vi/Zyublb8bSbU/maxresdefault.jpg)](https://www.youtube.com/watch?v=Zyublb8bSbU&ab_channel=CloudWithVarJosh)
-
-
----
-## ⭐ Support the Project  
-If this **repository** helps you, give it a ⭐ to show your support and help others discover it! 
-
----
-
 ## Table of Contents
 
 1.  [Introduction](#introduction)
