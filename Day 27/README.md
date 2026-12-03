@@ -1,16 +1,5 @@
 # Day 27: Kubernetes Volumes | Persistent Storage | PV, PVC, StorageClass, hostPath DEMO | CKA 2025
 
-## Video reference for Day 27 is the following:
-
-[![Watch the video](https://img.youtube.com/vi/C6fqoSnbrck/maxresdefault.jpg)](https://www.youtube.com/watch?v=C6fqoSnbrck&ab_channel=CloudWithVarJosh)
-
----
-## ⭐ Support the Project  
-If this **repository** helps you, give it a ⭐ to show your support and help others discover it! 
-
----
-
-
 # Table of Contents
 
 1.  [Introduction](#introduction)
