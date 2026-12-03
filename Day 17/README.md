@@ -1,15 +1,5 @@
 # Day 17: Mastering Node Selector & Node Affinity Rules in Kubernetes | CKA Course 2025
 
-## Video reference for Day 17 is the following:
-
-[![Watch the video](https://img.youtube.com/vi/vaW2pwSXdb4/maxresdefault.jpg)](https://www.youtube.com/watch?v=vaW2pwSXdb4&ab_channel=CloudWithVarJosh)
-
----
-## ⭐ Support the Project  
-If this **repository** helps you, give it a ⭐ to show your support and help others discover it! 
-
----
-
 ## Table of Contents  
 
 - [Introduction](#introduction)  
