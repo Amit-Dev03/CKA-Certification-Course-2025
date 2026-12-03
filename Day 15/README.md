@@ -120,7 +120,7 @@ Apply the updated YAML and verify that the **control plane node is running the p
 ---
 
 ### **How Can Control Plane Run Workloads?**  
-- We know that the **scheduler is bypassed** when performing manual scheduling. This is why, even though the control-plane node has a **taint** that **prevents** workloads from running unless they have a matching **toleration**, we were still able to manually assign a pod to the control-plane node.
+- We know that the **scheduler is bypassed** when performing manual scheduling. This is why, even though the control-plane node has a **taint** that **prevents** workloads from running unless they have a matching **toleration**,still we were  able to manually assign a pod to the control-plane node.
 **We will explore this Taints & Tolerations in the next lecture.**
 - The **kubelet** is also installed on control plane nodes, enabling them to run both **static pods and manually scheduled pods**. This is why control plane nodes can execute pods even though scheduling is typically reserved for worker nodes. Additionally, the **kube-proxy** is also running on control plane nodes, facilitating network communication and load balancing for the pods, just as it does on worker nodes.
 
@@ -132,7 +132,7 @@ Static pods are the pods that are **created and managed by the Kubelet** on a no
 
 ### **Why Do We Need Static Pods?**  
 - **Essential for Control Plane Components:** Kubernetes components like `kube-apiserver`, `etcd`, and `kube-scheduler` and `kube-controller-manager` run as static pods.  
-- **Guaranteed Scheduling:** They always run on a specific node, even if the API server is down.  
+- **Guaranteed Scheduling:** They always run on a specific node, `even if the API server is down`.  
 > [!NOTE]
 > Run `kubectl get pods -n kube-system` to inspect the control plane's **static pods** (kubelet-created and managed). By default, all core control-plane components reside in the `kube-system` namespace.
 
@@ -143,6 +143,25 @@ Unlike regular pods, **static pods** are **not managed by the Kubernetes API ser
 Static pods **can be defined on any node**, including both **control plane** and **worker nodes**. However, they are **not scheduled by the Kubernetes Scheduler**—instead, they are directly managed by the **kubelet** running on the node where their manifest exists.  
 
 Static Pods are always bound to **one** Kubelet on a **specific node**.
+### Static Pods: Node Binding & Access
+
+> **Note:** **"Specific node"** simply means whichever individual machine (**control plane OR worker node**) holds the Pod's YAML manifest file on its local disk—typically located in `/etc/kubernetes/manifests/`.
+
+#### How to Access the Node's Manifest Directory
+1. **Connect to the target node** using either SSH or `kubectl debug`:
+   * **Via SSH:**
+     ```bash
+     ssh <node-name>
+     ```
+   * **Via `kubectl debug`:**
+     ```bash
+     kubectl debug node/node01 -it --profile=sysadmin --image=busybox:1.36 -- chroot /host /bin/bash
+     ```
+2. **Navigate to the static Pod directory:**
+   ```bash
+   cd /etc/kubernetes/manifests/
+   ```
+
 
 ### **Mirror Pods in Kubernetes**
 When a **static pod** is created, the **kubelet automatically generates a corresponding "mirror pod"** on the Kubernetes API server. These **mirror pods** allow static pods to be **visible when running `kubectl get pods`**, but **they cannot be controlled or managed through the API server**.
