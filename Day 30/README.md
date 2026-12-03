@@ -1,15 +1,5 @@
 # Day 30: How HTTPS & SSH Work | What is Encryption? | Symmetric & Asymmetric Encryption | CKA 2025
 
-## Video reference for Day 30 is the following:
-
-[![Watch the video](https://img.youtube.com/vi/MkGPyJqCkB4/maxresdefault.jpg)](https://www.youtube.com/watch?v=MkGPyJqCkB4&ab_channel=CloudWithVarJosh)
-
----
-## ⭐ Support the Project  
-If this **repository** helps you, give it a ⭐ to show your support and help others discover it! 
-
----
-
 # Table of Contents
 
 1.  [Introduction to Encryption](#introduction-to-encryption)
