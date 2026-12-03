@@ -1,14 +1,5 @@
 # Day 23: DEEP-DIVE into Kubernetes Health Probes | Readiness vs Liveness vs Startup | CKA Course 2025
 
-## Video reference for Day 23 is the following:
-[![Watch the video](https://img.youtube.com/vi/ANSBnfil75Y/maxresdefault.jpg)](https://www.youtube.com/watch?v=ANSBnfil75Y&ab_channel=CloudWithVarJosh)
-
----
-## ⭐ Support the Project  
-If this **repository** helps you, give it a ⭐ to show your support and help others discover it! 
-
----
-
 ## **Table of Contents**
 
 1. [Introduction](#introduction)  
