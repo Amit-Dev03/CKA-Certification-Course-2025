@@ -1,15 +1,5 @@
 # Day 24: Docker Volumes Explained | Foundation for Kubernetes Persistent Storage | CKA 2025 Course
 
-## Video reference for Day 24 is the following:
-
-[![Watch the video](https://img.youtube.com/vi/5t3yHFoqK6g/maxresdefault.jpg)](https://www.youtube.com/watch?v=5t3yHFoqK6g&t=12s&ab_channel=CloudWithVarJosh)
-
----
-## ⭐ Support the Project  
-If this **repository** helps you, give it a ⭐ to show your support and help others discover it! 
-
----
-
 ### **Table of Contents**
 
 1. [Introduction](#introduction)  
