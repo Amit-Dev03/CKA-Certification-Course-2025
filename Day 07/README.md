@@ -3,9 +3,9 @@
 ![Alt text](/images/7a.png)
 
 ## What are **Network namespaces**?
-- **Network namespaces** in Kubernetes provide an isolated network environment for each Pod. Each Pod has its own unique network namespace, which means it has its own IP address, network interfaces, and routing tables.
-- All containers within a Pod share the same network namespace, meaning they can communicate with each other using **localhost** and have direct access to each other’s ports.
-- This isolation ensures that Pods can communicate with each other using their internal IPs, but also keeps them separated from other Pods' networks within the cluster.
+- **Network namespaces** in Kubernetes provide an `isolated network environment` for each Pod, which means each Pod has its own `IP address, network interfaces, and routing tables`.
+- All containers within a Pod share the same network namespace, meaning they can communicate with each other using **localhost** and have direct access to each other’s ports. [**Container-to-Container communication**]
+- This isolation ensures that Pods can communicate with each other using their internal IPs, but also keeps them separated from other Pods' networks within the cluster. [**Pod-to-Pod communication**]
 
 
 
@@ -14,7 +14,7 @@
 
 
 ![Alt text](/images/7f.png)
-- **Deployments** wrap **ReplicaSets** to manage scaling and updates. A Deployment ensures that the desired number of Pods are running and takes care of versioning and rolling updates.
+- A **Deployment** is built on top of **ReplicaSet**. It ensures that the desired number of Pods are running and takes care of rolling updates and rollbacks (using versioning).
 - **ReplicaSets** wrap **Pods** by maintaining a stable set of replica Pods and ensuring that the specified number of Pods are running at all times, even in case of Pod failure.
 - **Pods** wrap **Containers**. A Pod is the smallest deployable unit in Kubernetes, and it contains one or more containers that share the same network namespace and storage volumes.
 
@@ -25,29 +25,27 @@
 Kubernetes operates on a master-worker architecture, where:
 
 ### Control Plane
-- **Role**: This is the brain of the cluster, responsible for managing and orchestrating all the worker nodes.
-- **Description**: It's a set of core components that run on a separate set of machines.
+- **Role**: This is the `brain` of the cluster, responsible for managing and orchestrating all the worker nodes.
 
 ### Worker Nodes
-- **Role**: These are the machines where your applications actually run.
-- **Description**: They execute the instructions received from the control plane.
+- **Role**: These are the machines where your applications actually run. They execute the instructions received from the control plane.
 
 
 ## Control Plane Components
 
 1. **etcd**  
-   - A distributed key-value store that stores all the cluster's configuration data.
+   - A `distributed` `key-value store` that stores all the cluster's configuration data.
 
 2. **API Server**  
    - The front-end for the Kubernetes control plane.  
-   - Exposes the Kubernetes API, allowing users and tools to interact with the cluster.
+   - `Exposes the Kubernetes API`, allowing users and tools to interact with the cluster.
 
 3. **Scheduler**  
-   - Assigns Pods to worker nodes based on resource availability and other constraints.
+   - Assigns Pods to worker nodes based on resource availability, taints and tolerations and node affinity rules.
 
 4. **Controller Manager**  
-   - Implements control loops that ensure the desired state of the cluster is maintained.  
-   - Handles tasks like replication, scaling, and garbage collection.
+   - Implements **control loops** that `ensure the desired state of the cluster is maintained`.  
+   - Handles tasks like replica-management, scaling, and garbage collection.
 
 5. **Cloud Controller Manager (CCM)**
    - Integrates Kubernetes with the cloud provider.
@@ -75,6 +73,18 @@ Kubernetes operates on a master-worker architecture, where:
 | **Location**       | Typically on dedicated machines or in a highly available configuration | On each worker node                       |
 | **Focus**          | Orchestration, management, and control               | Running applications and managing resources |
 
+# Kubernetes Node Components: DaemonSet Behavior
+
+> **Summary:** `kube-proxy` typically runs as a DaemonSet, whereas `kubelet` never runs as a DaemonSet.
+
+## Kubelet
+* **Runs as an OS service:** The `kubelet` runs directly on each node as a `native operating system daemon (usually managed by `systemd`).
+* **Cannot be a DaemonSet:** Because the `kubelet` is the agent responsible for starting and managing all Pods on a node, it must already be running on the host before any Kubernetes workload—including a DaemonSet—can be scheduled there.
+
+## Kube-proxy
+* **Usually runs as a DaemonSet:** Most Kubernetes installers (such as `kubeadm`) and managed services deploy `kube-proxy` as a Kubernetes DaemonSet in the `kube-system` namespace so that every node automatically gets a copy for managing network rules.
+* **Alternative setups exist:** In custom or bare-metal clusters, `kube-proxy` can also be run as a native OS binary or a static Pod. Additionally, clusters using modern eBPF-based networking (like Cilium in kube-proxy replacement mode) may not run `kube-proxy` at all.
+
 ---
 
 ## **Kubernetes: Python Frontend, Redis Service, kube-proxy, and CNI Interaction**
@@ -92,7 +102,7 @@ Kubernetes operates on a master-worker architecture, where:
     * **Traffic Redirection:** kube-proxy redirects the traffic from the Python frontend Pod to the chosen Redis Pod by modifying the packet’s destination IP and port.
 
 3. **CNI’s Role:**
-    * **Network Setup:** CNI ensures that all Pods, including the Python frontend and Redis Pods, are assigned unique IP addresses within the cluster and can communicate seamlessly.
+    * **Network Setup:** CNI ensures that all Pods, including the Python frontend and Redis Pods, are assigned `unique IP addresses` **within the cluster** and can communicate seamlessly.
     * **Traffic Routing:**
         * **From Python Frontend to Redis Pod:** CNI ensures that the traffic routed by kube-proxy can traverse the cluster’s network infrastructure correctly to reach the selected Redis Pod.
         * **Pod-to-Pod Communication:** The CNI plugin implements the network routes and rules that enable communication between Pods across different nodes.
