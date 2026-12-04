@@ -26,7 +26,7 @@ You’ll learn:
 
 ### **Ephemeral Storage**
 
-Ephemeral storage refers to storage that is temporary, meaning that any data written to it only lasts for the duration of the Pod’s lifetime. When the Pod is deleted, the data is also lost.
+Ephemeral storage refers to **storage that is temporary**, meaning that any data written to it only lasts for the duration of the **Pod’s lifetime**. When the Pod is deleted, the data is also lost.
 
 #### **EmptyDir**
 
